@@ -10,8 +10,9 @@ workflow.
 The `genai_day1.config` module provides:
 
 - An immutable `Settings` data class with an application name and environment.
-- `load_settings()`, which reads `APP_NAME` and `APP_ENV` from the process
-  environment.
+- `load_settings()`, which reads `APP_NAME` and `APP_ENV` from `.env` when
+  present, or falls back to `.env.example`. Values already set in the process
+  environment take precedence.
 - Defaults of `insurance-knowledge-assistant` and `local`.
 - Validation that the application name is not blank and that the environment is
   one of `local`, `test`, `staging`, or `production`.
@@ -58,27 +59,28 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-The current requirements file includes `python-dotenv`. The settings module
-currently reads process environment variables directly; it does not yet load a
-`.env` file automatically.
+The requirements file includes `python-dotenv`, which `load_settings()` uses to
+load the project's environment file automatically.
 
 ### 4. Configure the application
 
-Copy the example file to a local `.env` file:
+You can use `.env.example` directly during development. For local settings that
+should not be committed, copy it to `.env`:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Edit `.env` as needed. Its current values are:
+Edit the file you choose as needed. `.env` takes precedence over `.env.example`
+when both exist. The example currently contains:
 
 ```dotenv
-APP_NAME=insurance-knowledge-assistant
+APP_NAME=claim-assistant
 APP_ENV=local
 ```
 
-The `.env` file is ignored by Git. Until `.env` loading is implemented, set
-these variables in the current PowerShell session to apply custom values:
+The `.env` file is ignored by Git. You can also set variables in the current
+PowerShell session; those values override matching entries in either file:
 
 ```powershell
 $env:APP_NAME = "insurance-knowledge-assistant"
@@ -96,7 +98,7 @@ python .\src\genai_day1\config.py
 Expected output:
 
 ```text
-Application: insurance-knowledge-assistant
+Application: claim-assistant
 Environment: local
 ```
 

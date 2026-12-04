@@ -1,6 +1,9 @@
 import os
 from dataclasses import dataclass
 
+from dotenv import load_dotenv
+load_dotenv()
+
 
 @dataclass(frozen=True)
 class Settings:
@@ -9,6 +12,7 @@ class Settings:
 
 
 def load_settings() -> Settings:
+
     app_name = os.getenv("APP_NAME", "insurance-knowledge-assistant")
     environment = os.getenv("APP_ENV", "local")
 
